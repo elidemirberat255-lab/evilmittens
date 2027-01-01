@@ -17,8 +17,3 @@ jobs:
         with:
           name: evilmittens-mod
           path: build/libs/*.jar
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: evilmittens-mod
-          path: build/libs/*.jar
