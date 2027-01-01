@@ -143,7 +143,14 @@ public class EvilMittensEntity extends Monster {
         double dist = this.distanceTo(target);
         int phase = this.entityData.get(PHASE);
 
-        if (dist = 2) {
+        if (dist <= 7.0D && approachCooldown == 0 && phase < 2) {
+            approachCount++;
+            approachCooldown = 200;
+
+            if (approachCount == 1) {
+                this.entityData.set(PHASE, 1);
+                level().playSound(null, target.blockPosition(), ModSounds.FREE_WILL.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+            } else if (approachCount >= 2) {
                 transformTicksLeft = 40;
                 return;
             }
@@ -248,3 +255,17 @@ public class EvilMittensEntity extends Monster {
         tag.putInt("StalkTeleports", stalkTeleportsUsed);
         tag.putInt("ApproachCount", approachCount);
         tag.putBoolean("HasStruck", hasStruckTarget);
+        tag.putInt("ChaseTicks", chaseTicks);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.hasUUID("TargetUUID")) setTargetPlayerUUID(tag.getUUID("TargetUUID"));
+        stalkTeleportsUsed = tag.getInt("StalkTeleports");
+        approachCount = tag.getInt("ApproachCount");
+        hasStruckTarget = tag.getBoolean("HasStruck");
+        chaseTicks = tag.getInt("ChaseTicks");
+    }
+}
+
