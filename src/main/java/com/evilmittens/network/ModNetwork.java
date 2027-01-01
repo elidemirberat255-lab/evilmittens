@@ -10,7 +10,6 @@ import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 import java.util.function.Supplier;
 
@@ -21,7 +20,7 @@ public class ModNetwork {
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals
     );
 
-    public static void register(FMLCommonSetupEvent event) {
+    public static void register() {
         int id = 0;
         CHANNEL.registerMessage(id++, ScreenTextPacket.class,
                 ScreenTextPacket::encode, ScreenTextPacket::decode, ScreenTextPacket::handle);
@@ -69,3 +68,4 @@ public class ModNetwork {
         }
     }
 }
+ 
